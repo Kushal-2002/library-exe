@@ -1,0 +1,16 @@
+name: Build exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller mysql-connector-python
+      - run: pyinstaller --onefile --name LibraryManagement --hidden-import mysql.connector.plugins.mysql_native_password --hidden-import mysql.connector.plugins.caching_sha2_password library_management.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LibraryManagement
+          path: dist/LibraryManagement.exe
